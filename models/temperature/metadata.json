@@ -1,0 +1,49 @@
+{
+  "name": "temperature",
+  "task": "regression",
+  "version": "1.0.0",
+  "target": "tavg",
+  "unit": "°C",
+  "features": [
+    "wsavg",
+    "rhavg",
+    "rs",
+    "prcp",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "input_ranges": {
+    "wsavg": {
+      "min": 0.0,
+      "max": 3.12
+    },
+    "rhavg": {
+      "min": 16.01,
+      "max": 99.95
+    },
+    "rs": {
+      "min": 13.0,
+      "max": 320.0
+    },
+    "prcp": {
+      "min": 0.0,
+      "max": 41.6
+    }
+  },
+  "metrics": {
+    "r2": 0.8575,
+    "mae": 1.697,
+    "rmse": 2.133,
+    "baseline_mae": 4.952
+  },
+  "trained_on": {
+    "start": "2018-12-11",
+    "end": "2024-12-31"
+  },
+  "tested_on": {
+    "start": "2025-01-01",
+    "end": "2026-03-03"
+  },
+  "learning_rate": 0.1,
+  "n_iterations": 1000
+}

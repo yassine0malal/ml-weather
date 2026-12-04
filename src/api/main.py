@@ -1,14 +1,18 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
+from src.api.routes import health, models, temperature
 
+app = FastAPI(title="Weather ML API", version="1.0.0")
 
-@app.get("/")
-def read_root():
-    return {"message": "Hello World"}
+# autorise le serveur de développement React (Vite)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    # llll
-    return {"item_id": item_id, "q": q}
+app.include_router(health.router)
+app.include_router(models.router)
+app.include_router(temperature.router)
