@@ -91,7 +91,7 @@ def main(learning_rate=0.1, n_iterations=1000):
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(
         {"scaler": scaler, "theta": theta, "features": FEATURES,
-         "raw_features": RAW_FEATURES, "season_features": SEASON_FEATURES},
+            "raw_features": RAW_FEATURES, "season_features": SEASON_FEATURES},
         MODEL_DIR / "model.joblib",
     )
     
