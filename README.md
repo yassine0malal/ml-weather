@@ -97,12 +97,11 @@ Modèle de départ :
 - `notebooks/03_rain_classification.ipynb`.
 - `tests/test_rain_predict.py`.
 
-L'équipe B **ne modifie pas** `src/api/`, `frontend/` ni `src/temperature/`. Si un changement est nécessaire, elle ouvre une demande à l'équipe A.
+L'équipe B prend en charge l'intégration du modèle `rain` dans `src/api/` : `routes/rain.py`, `registry.py`, les schémas `RainRequest`/`RainResponse` et les 2 lignes d'inclusion dans `main.py`. Elle ne modifie pas `src/temperature/`, `frontend/` ni les routes `health`, `models`, `temperature` de l'Équipe A. Aucune demande d'accord n'est nécessaire pour le code de la route pluie.
 
 ### Responsabilités communes
-- Valider ensemble la définition du label de pluie (section 5).
 - Utiliser le même découpage temporel (`src/common/data.py`).
-- Modifier `src/common/` uniquement après accord des deux équipes.
+- `src/common/` est partagé : prévenir l'autre équipe avant de le modifier.
 
 ## 4. Ce que l'équipe B doit livrer (checklist)
 
@@ -146,7 +145,7 @@ L'équipe B **ne modifie pas** `src/api/`, `frontend/` ni `src/temperature/`. Si
 ## 5. Règles à respecter
 
 1. **Pas de fuite de données (leakage)** : le modèle `rain` ne doit **jamais** utiliser `prcp` comme variable d'entrée, car le label en est issu. (Le modèle `temperature` utilise `prcp`, ce qui est correct car sa cible est différente.)
-2. **Définition du label** : à fixer ensemble avant l'entraînement (`prcp > 0`, `>= 0,1 mm` ou `>= 1 mm`). Elle doit être écrite dans `metadata.json`.
+2. **Définition du label** : fixée par l'Équipe B (`prcp > 0.2 mm` pour la v1) et écrite dans `metadata.json`.
 3. **Même jour ou lendemain** : décider si le modèle estime la pluie du jour à partir des capteurs du jour, ou prévoit celle du lendemain (variables du jour précédent). À documenter dans le README.
 4. **Découpage temporel, jamais aléatoire** : entraînement jusqu'au 2024-12-31, test à partir du 2025-01-01. Les données météo journalières sont autocorrélées.
 5. **Données imputées** : environ 12 % des valeurs de `prcp` sont imputées (`prcp_src = SREG`). Pour l'évaluation, privilégier les lignes `OBS`.
@@ -185,3 +184,45 @@ Si `models/rain/` n'est pas encore livré, `/predict/rain` renvoie une erreur cl
 - Les entrées sont des mesures du même jour : c'est une **estimation**, pas une prévision météo (sauf choix contraire pour le modèle de pluie).
 - Les données viennent d'une seule station : le modèle ne se généralise pas à d'autres lieux.
 - Un modèle linéaire est un point de départ : les résultats sont à interpréter avec leurs métriques d'erreur.# ml-weather
+
+## 10. Suivi Equipe B : modele rain
+
+Fait par Bugshadow, reste a faire par Nasr. Detail dans `docs/NOTE_NASR.md`.
+
+### 10.1 Deja fait - Bugshadow
+
+- `src/rain/features.py` : 7 variables dans cet ordre : `rhavg, rhmin, rs, dtr, wsmax, doy_sin, doy_cos`. Label `prcp > 0.2 mm`. `prcp` n'est jamais une variable d'entree.
+- `src/rain/train.py` : filtre `OBS`, split temporel au 2025-01-01, seuil regle sur la validation 2024, puis reentrainement sur tout le bloc 2018-2024.
+- `src/rain/predict.py` : `predict(payload)` retourne exactement `{"rain": bool, "probability": float}`, avec le seuil lu dans `metadata.json`.
+- `models/rain/model.joblib` et `models/rain/metadata.json` : artefacts generes par l'entrainement.
+- `notebooks/03_rain_classification.ipynb` : exploration completee, synchronisee avec le modele livre.
+- `docs/NOTE_NASR.md` : note de passation ecrite pour nasr.
+
+Resultats du modele livre (test 2025+, 171 jours OBS dont 28 pluie) :
+
+| Element | Valeur |
+|---|---|
+| label_definition | `prcp > 0.2 mm` |
+| threshold | 0.49 |
+| precision | 0.7037 |
+| recall | 0.6786 |
+| f1 | 0.6909 |
+| roc_auc | 0.9328 |
+| class_balance | rain 0.2755 / no_rain 0.7245 |
+| trained_on | 2018-12-11 a 2024-12-31 |
+| tested_on | 2025-01-01 a 2026-03-03 |
+
+Payload attendu par `POST /predict/rain` : `rhavg, rhmin, rs, tmax, tmin, wsmax, date`.
+Pas de `prcp` (fuite de donnees), pas de `dtr` ni de `doy_sin`/`doy_cos` : ils sont
+calcules cote serveur par `features.py`. Les plages min/max sont dans
+`metadata.json["input_ranges"]`.
+
+### 10.2 Reste a faire - Nasr 
+
+- [ ] `tests/test_rain_predict.py` : charger le modele, verifier les cles `rain` et `probability`, le type bool/float, `rain == probability >= threshold`, et l'erreur sur champ manquant.
+- [ ] `src/api/schemas.py` : ajouter `RainRequest` (6 champs + date) et `RainResponse` (`rain: bool`, `probability: float`).
+- [ ] `src/api/routes/rain.py` : route `POST /predict/rain` qui appelle `src.rain.predict.predict()`.
+- [ ] `src/api/registry.py` : charger les deux modeles et dire lesquels sont disponibles.
+- [ ] `src/api/main.py` : 2 lignes seulement (importer `rain` et `app.include_router(rain.router)`).
+- [ ] Verifier `pytest tests/test_rain_predict.py`, `GET /models` (`rain` disponible) et `POST /predict/rain` avec le payload d'exemple : `{"rain": true, "probability": 0.6548}`.
+
