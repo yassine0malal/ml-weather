@@ -1,0 +1,66 @@
+{
+  "name": "rain",
+  "task": "classification",
+  "version": "1.0.0",
+  "features": [
+    "rhavg",
+    "rhmin",
+    "rs",
+    "dtr",
+    "wsmax",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "input_ranges": {
+    "rhavg": {
+      "min": 16.01,
+      "max": 99.95,
+      "unit": "%"
+    },
+    "rhmin": {
+      "min": 6.17,
+      "max": 99.93,
+      "unit": "%"
+    },
+    "rs": {
+      "min": 13.0,
+      "max": 320.0,
+      "unit": "W/m2"
+    },
+    "tmax": {
+      "min": 12.21,
+      "max": 43.65,
+      "unit": "deg C"
+    },
+    "tmin": {
+      "min": -1.63,
+      "max": 26.99,
+      "unit": "deg C"
+    },
+    "wsmax": {
+      "min": 0.0,
+      "max": 8.8,
+      "unit": "m/s"
+    }
+  },
+  "label_definition": "prcp > 0.2 mm",
+  "threshold": 0.49,
+  "metrics": {
+    "precision": 0.7037,
+    "recall": 0.6786,
+    "f1": 0.6909,
+    "roc_auc": 0.9328
+  },
+  "class_balance": {
+    "rain": 0.2755,
+    "no_rain": 0.7245
+  },
+  "trained_on": {
+    "start": "2018-12-11",
+    "end": "2024-12-31"
+  },
+  "tested_on": {
+    "start": "2025-01-01",
+    "end": "2026-03-03"
+  }
+}
