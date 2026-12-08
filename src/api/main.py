@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.api.routes import health, models, temperature
+from src.api.routes import health, models, rain, temperature
 
 app = FastAPI(title="Weather ML API", version="1.0.0")
 
@@ -16,3 +16,4 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(models.router)
 app.include_router(temperature.router)
+app.include_router(rain.router)
