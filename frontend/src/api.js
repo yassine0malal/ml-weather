@@ -26,3 +26,6 @@ export const getModels = () => request("/models");
 
 export const predictTemperature = (payload) =>
   request("/predict/temperature", { method: "POST", body: JSON.stringify(payload) });
+
+export const predictRain = (payload) =>
+  request("/predict/rain", { method: "POST", body: JSON.stringify(payload) });

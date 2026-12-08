@@ -1,6 +1,7 @@
 :root { font-family: system-ui, sans-serif; color-scheme: light dark; }
 body { margin: 0; }
-main { max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+.cards { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
 .card { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.2rem;
         border: 1px solid #8884; border-radius: 12px; }
 label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }

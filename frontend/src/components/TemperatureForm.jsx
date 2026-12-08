@@ -59,9 +59,7 @@ export default function TemperatureForm({ ranges = {} }) {
           <input
             type="number"
             name={f.name}
-            step={f.step}
-            min={ranges[f.name]?.min}
-            max={ranges[f.name]?.max}
+            step="any"
             value={values[f.name]}
             onChange={handleChange}
             required
