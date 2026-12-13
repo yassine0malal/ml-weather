@@ -1,0 +1,11 @@
+# This file records the segment order used by Manim.
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/5588c1659605b2d5617172334104c51747f6fe212fee0b7c9fce3e6c1059e140.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/f133e7ceed2989921b2a5ee2ee0321a9c3d452450f7c55ec6d3f22bfbd063bbe.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/6e23e410b993551f392de1141a40719574e0c5110781dc563bb66b9026283def.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/9f3745833222f43cb4bbbe2166c7075ff4d8aa596ca021a8d6e75e610affe1e2.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/4aa509f772a8e1c6fb334d94a5b401224e3acf6375c8039343d9c6b0b51be1ac.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/27f2fec1d6f95117d400ddb47147d48eac6547b64813bd4cca5c01cea67964fe.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/28630c76e407d7db9cd5ac5a70f5c0145816fd1af3a88283c14d000757a70244.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/4d11ba757a0b6c4e3c5416ccbfb38539c627c760d52a2f143c35199eb8dd963a.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/aa27fe6085ae43ae1ff87004924e102b83a5727adb8805ce84bf0414c401c64e.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/720p30/partial_movie_files/CostScene/98411ee2c8bafd34f4ae3fb4c10b77502aa346846c23e6508c1b46e0c424a97e.mp4'

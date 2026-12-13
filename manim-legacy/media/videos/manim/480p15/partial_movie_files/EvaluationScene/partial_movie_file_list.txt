@@ -1,0 +1,12 @@
+# This file records the segment order used by Manim.
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/435b841e58df766e3e19ba5163d45a768d4dc5538550e0d5064ae82045fc457d.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/8ddfd736d0d70c4512556f70935dc27d1760106df4191600ff5bae0d1de8fa8c.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/f57f2644751a923122c5b60829d8ed87a208f7f67b8115e421f77b65dadedb1f.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/0cf1300e23e40d74e429bf4bc4d22b057135834be73f255748b0be1d5a0ef60f.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/e875910466e21e91252bf6e37ba0c37cd1d1ed62033fa07bd4cd617aa51281cd.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/14a621bad59ccf1c20700ee9804ee9a3f1d7f90b0d90fe5750593bf9e4bf67e6.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/ef8cbffc60551399ab8bae27a559992019a8f148a7098a34f3bd4462c67b3a87.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/43b3061df5ed2d0448c5c2c75af0fcf0819a3fb78ec5b3d9f1f8bd26cf090c88.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/c2493edd6109ea542cd0f237a856b41dafb8d08d6a72f5c982e26d0082d026cb.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/97db41d35cf505b62021a5b679865199e45b8f75d9c641e4f63e320ab27bf5b4.mp4'
+file 'file:/kali-stuff/machine-learning/weather-ml/manim/media/videos/manim/480p15/partial_movie_files/EvaluationScene/e41c177d9c215ec17263b36a890bcac06ac57d707895eb7506fd1bfb70d1c052.mp4'
