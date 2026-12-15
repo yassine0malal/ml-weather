@@ -19,6 +19,7 @@ parties : on ne change pas de fichier quand on passe d'un orateur a l'autre.
 | API principale | Nasr | 2 lignes dans `src/api/main.py` |
 | Frontend pluie | Nasr | `RainForm.jsx`, `App.jsx`, `api.js`, `index.css`, `vite.config.js` |
 | Partie presentation 2 | Nasr | `notebooks/03_rain_classification.ipynb`, sections 10 a 15 |
+| Presentation interface pluie | Nasr | demo navigateur, carte Pluie, video `ApiFlowScene` |
 | Equipe A | Equipe A | `src/common/`, `src/temperature/`, routes `health` et `models` |
 
 Regle : ni l'un ni l'autre ne modifie `src/temperature/` ou `src/common/` sans en parler.
@@ -36,14 +37,17 @@ Regle : ni l'un ni l'autre ne modifie `src/temperature/` ou `src/common/` sans e
 
 ### Partie 2 - Nasr (2 min 30)
 
-Nasr presente **le notebook**, pas uniquement l'API. Il enchaine directement apres Bugshadow.
+Nasr presente **le notebook**, mais il est surtout responsable de la **presentation de
+l'interface pluie**. Ses explications dans le notebook sont volontairement reduites pour
+lui laisser le temps de faire la demo dans le navigateur.
 
 | Temps | Section du notebook | A dire |
 |---|---|---|
-| 0:00 - 0:40 | 10 | Le seuil 0,49 regle sur la validation 2024, jamais sur le test. Video Manim du seuil. |
-| 0:40 - 1:30 | 11 | Metriques: precision 0,7037, recall 0,6786, F1 0,6909, AUC 0,9328. Matrice [[133,10],[9,19]]. |
-| 1:30 - 2:00 | 12 a 14 | Prediction d'un jour (65,5 % -> pluie). Comparaison KNN / SVM / logistique et choix justifie. |
-| 2:00 - 2:30 | 15 | Integration: payload -> POST /predict/rain -> predict -> frontend. Video Manim du flux. |
+| 0:00 - 0:50 | 10 a 14 | Il va vite : seuil 0,49, metriques, prediction d'un jour, comparaison des modeles. |
+| 0:50 - 2:30 | 15 | Il presente l'interface pluie : navigateur, carte Pluie, resultat en direct, video du flux. |
+
+A dire pendant la demo : `npm run dev`, ouverture de `http://localhost:5173`, clic sur
+`Predire la pluie`, puis lecture de la carte : **Pluie, probabilite 65,5 %**.
 
 ## 3. Deroulement pratique
 
@@ -51,8 +55,9 @@ Nasr presente **le notebook**, pas uniquement l'API. Il enchaine directement apr
 2. Bugshadow commence et presente jusqu'a la fin de la section 9.
 3. Nasr enchaine a la section 10 sans changer de notebook.
 4. Les videos sont dans des cellules markdown (`<video controls>`) : il suffit de cliquer lecture.
-5. Si la question porte sur le modele, Bugshadow repond ; sur l'API ou le frontend, Nasr repond ;
-   sur les limites, les deux repondent.
+5. Nasr montre ensuite l'interface pluie dans le navigateur : c'est sa responsabilite.
+6. Si la question porte sur le modele, Bugshadow repond ; sur l'API, le frontend ou
+   l'interface, Nasr repond ; sur les limites, les deux repondent.
 
 ## 4. Points a ne pas oublier a l'oral
 
