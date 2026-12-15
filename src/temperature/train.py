@@ -111,7 +111,9 @@ def main(learning_rate=0.1, n_iterations=1000):
         "learning_rate": learning_rate,
         "n_iterations": n_iterations,
     }
-    (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False))
+    (MODEL_DIR / "metadata.json").write_text(
+        json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print("Modèle sauvegardé dans", MODEL_DIR)
     return metadata
 

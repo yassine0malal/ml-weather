@@ -1,6 +1,6 @@
 import datetime as dt
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class TemperatureRequest(BaseModel):
@@ -20,6 +20,8 @@ class TemperatureResponse(BaseModel):
 
 
 class RainRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # refuse prcp et tout champ inconnu
+
     rhavg: float = Field(..., ge=16.01, le=99.95, description="Humidité moyenne (%)")
     rhmin: float = Field(..., ge=6.17, le=99.93, description="Humidité minimale (%)")
     rs: float = Field(..., ge=13.0, le=320.0, description="Rayonnement solaire (W/m2)")

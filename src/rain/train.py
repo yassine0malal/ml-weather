@@ -171,7 +171,7 @@ def main(learning_rate=0.1, n_iterations=3000):
         },
     }
     (MODEL_DIR / "metadata.json").write_text(
-        json.dumps(metadata, indent=2, ensure_ascii=False)
+        json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
     print("Train :", len(train), "jours | Validation :", len(val),

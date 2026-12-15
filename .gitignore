@@ -3,3 +3,6 @@ __pycache__/
 *.pyo
 .pytest_cache/
 .ipynb_checkpoints/
+manim/rain/media/Tex/
+manim/rain/media/texts/
+manim/rain/media/videos/**/partial_movie_files/
